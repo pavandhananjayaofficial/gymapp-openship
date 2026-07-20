@@ -19,3 +19,22 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .keystone
+
+# IDE / editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Misc
+*.log
+npm-debug.log*
