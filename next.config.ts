@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   reactCompiler: true,
   serverExternalPackages: ['graphql'],
   // Workaround since we diverged from Keystone reltionship and document views
