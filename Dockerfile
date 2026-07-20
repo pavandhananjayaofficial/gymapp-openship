@@ -15,8 +15,11 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build Keystone (generates Prisma client and Next.js build)
+# Build Keystone (generates Prisma client, GraphQL schema, and types)
 RUN npx keystone build --no-ui
+
+# Build Next.js (generates .next/standalone and .next/static)
+RUN npx next build
 
 # Production image, copy all the files and run next
 FROM base AS runner
@@ -53,4 +56,4 @@ ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 # Run migrations then start the server
-CMD npx prisma migrate deploy && node server.js
+CMD ["sh", "-c", "npx prisma migrate deploy && node server.js"]
